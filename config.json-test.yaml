@@ -1,0 +1,66 @@
+# Test Configuration with JSON Logging
+host: "127.0.0.1"
+port: 8001  # Different port to avoid conflicts
+reload: false
+log_level: "INFO"
+
+active_model: "gemma_270m"
+
+models:
+  gemma_270m:
+    name: "Google Gemma 3 270M"
+    path: "./models/gemma-3-270m"
+    backend: "transformers"
+    template: "simple"
+    backend_config:
+      device: "cpu"
+      torch_dtype: "float32"
+      load_in_4bit: false
+      load_in_8bit: false
+      trust_remote_code: false
+
+# Backend configurations (minimal for test)
+transformers:
+  device: "auto"
+  torch_dtype: "auto"
+  load_in_8bit: false
+  load_in_4bit: false
+  trust_remote_code: false
+  use_fast_tokenizer: true
+
+llama_cpp:
+  n_ctx: 2048
+  n_gpu_layers: 0
+  n_threads: null
+  use_mmap: true
+  use_mlock: false
+  verbose: false
+
+vllm:
+  tensor_parallel_size: 1
+  dtype: "auto"
+  gpu_memory_utilization: 0.9
+  max_model_len: null
+  quantization: null
+
+ollama:
+  host: "localhost"
+  port: 11434
+  timeout: 60.0
+
+conversation:
+  enabled: true
+  storage_directory: "./conversations"
+  session_ttl_minutes: 60
+  max_sessions_in_memory: 100
+
+# JSON Logging Test Configuration
+logging:
+  level: "INFO"
+  enable_console: false  # Disable console for cleaner JSON output
+  enable_file: true
+  logs_directory: "./logs-json"
+  max_file_size_mb: 10
+  backup_count: 5
+  json_format: true      # Enable JSON format
+  enable_access_logs: true

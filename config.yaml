@@ -1,0 +1,73 @@
+# LLM Playground Configuration for Gemma 270M
+host: "127.0.0.1"
+port: 8000
+reload: false
+log_level: "INFO"
+
+active_model: "gemma_270m"
+
+# Available models
+models:
+  gemma_270m:
+    name: "Google Gemma 3 270M"
+    path: "./models/gemma-3-270m"
+    backend: "transformers"
+    template: "simple"  # simple template for Gemma
+    backend_config:
+      device: "cpu"
+      torch_dtype: "float32"
+      load_in_4bit: false
+      load_in_8bit: false
+      trust_remote_code: false
+
+# Backend configurations
+transformers:
+  device: "auto"
+  torch_dtype: "auto"
+  load_in_8bit: false
+  load_in_4bit: false
+  trust_remote_code: false
+  use_fast_tokenizer: true
+
+llama_cpp:
+  n_ctx: 2048
+  n_gpu_layers: 0
+  n_threads: null
+  use_mmap: true
+  use_mlock: false
+  verbose: false
+
+vllm:
+  tensor_parallel_size: 1
+  dtype: "auto"
+  gpu_memory_utilization: 0.9
+  max_model_len: null
+  quantization: null
+
+ollama:
+  host: "localhost"
+  port: 11434
+  timeout: 60.0
+
+#  SQLite for local development
+database:
+  url: "sqlite+aiosqlite:///./data/conversations.db"
+  echo: false
+  pool_size: 5
+  max_overflow: 10
+  pool_timeout: 30
+
+conversation:
+  enabled: true
+  session_ttl_minutes: 60
+  max_sessions_in_memory: 100
+
+logging:
+  level: "INFO"
+  enable_console: true   # Show logs in console
+  enable_file: true      # Also save to files
+  logs_directory: "./logs"
+  max_file_size_mb: 10
+  backup_count: 5
+  json_format: false
+  enable_access_logs: true

@@ -1,0 +1,98 @@
+# LLM Playground Configuration Example
+# Copy this file to config.yaml and modify as needed
+
+# API Configuration
+host: "127.0.0.1"
+port: 8000
+reload: false
+log_level: "INFO"
+
+# Active model (must match a key in the models section)
+active_model: "my_model"
+
+# Available models
+models:
+  my_model:
+    name: "My Model"
+    path: "/path/to/model"  # For local models or model name for Ollama
+    backend: "transformers"  # transformers, llama_cpp, vllm, ollama
+    template: "chatml"  # chatml, llama, alpaca, simple
+    backend_config:
+      # Model-specific backend configuration
+      device: "auto"
+      torch_dtype: "auto"
+      load_in_4bit: false
+  
+  # Example Transformers model
+  transformers_model:
+    name: "Transformers Model"
+    path: "microsoft/DialoGPT-medium"
+    backend: "transformers"
+    template: "simple"
+    backend_config:
+      device: "auto"
+      torch_dtype: "float16"
+      load_in_4bit: false
+      trust_remote_code: false
+  
+  # Example llama.cpp model
+  llama_cpp_model:
+    name: "Llama.cpp Model"
+    path: "/path/to/model.gguf"
+    backend: "llama_cpp"
+    template: "llama"
+    backend_config:
+      n_ctx: 2048
+      n_gpu_layers: 35
+      use_mmap: true
+  
+  # Example vLLM model
+  vllm_model:
+    name: "vLLM Model"
+    path: "meta-llama/Llama-2-7b-chat-hf"
+    backend: "vllm"
+    template: "llama"
+    backend_config:
+      tensor_parallel_size: 1
+      gpu_memory_utilization: 0.9
+      dtype: "auto"
+  
+  # Example Ollama model
+  ollama_model:
+    name: "Ollama Model"
+    path: "llama2:7b"  # Ollama model name
+    backend: "ollama"
+    template: "llama"
+    backend_config:
+      host: "localhost"
+      port: 11434
+      timeout: 60.0
+
+# Backend-specific default configurations
+transformers:
+  device: "auto"
+  torch_dtype: "auto"
+  load_in_8bit: false
+  load_in_4bit: false
+  trust_remote_code: false
+  use_fast_tokenizer: true
+
+llama_cpp:
+  n_ctx: 2048
+  n_gpu_layers: 0
+  n_threads: null
+  use_mmap: true
+  use_mlock: false
+  verbose: false
+
+vllm:
+  tensor_parallel_size: 1
+  dtype: "auto"
+  gpu_memory_utilization: 0.9
+  max_model_len: null
+  quantization: null
+
+ollama:
+  host: "localhost"
+  port: 11434
+  timeout: 60.0

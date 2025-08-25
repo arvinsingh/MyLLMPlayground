@@ -1,0 +1,75 @@
+# LLM Playground Production Configuration
+host: "0.0.0.0"
+port: 8000
+reload: false
+log_level: "INFO"
+
+active_model: "gemma_270m"
+
+# Available models
+models:
+  gemma_270m:
+    name: "Google Gemma 3 270M"
+    path: "./models/gemma-3-270m"
+    backend: "transformers"
+    template: "simple"
+    backend_config:
+      device: "cpu"
+      torch_dtype: "float32"
+      load_in_4bit: false
+      load_in_8bit: false
+      trust_remote_code: false
+
+# Backend configurations
+transformers:
+  device: "auto"
+  torch_dtype: "auto"
+  load_in_8bit: false
+  load_in_4bit: false
+  trust_remote_code: false
+  use_fast_tokenizer: true
+
+llama_cpp:
+  n_ctx: 2048
+  n_gpu_layers: 0
+  n_threads: null
+  use_mmap: true
+  use_mlock: false
+  verbose: false
+
+vllm:
+  tensor_parallel_size: 1
+  dtype: "auto"
+  gpu_memory_utilization: 0.9
+  max_model_len: null
+  quantization: null
+
+ollama:
+  host: "localhost"
+  port: 11434
+  timeout: 60.0
+
+# PostgreSQL for production
+database:
+  # Use env variables in prod
+  url: "${DATABASE_URL:-postgresql+asyncpg://postgres:password@localhost:5432/llm_playground}"
+  echo: false
+  pool_size: 20
+  max_overflow: 30
+  pool_timeout: 60
+
+# storage configuration
+conversation:
+  enabled: true
+  session_ttl_minutes: 120
+  max_sessions_in_memory: 500
+
+logging:
+  level: "INFO"
+  enable_console: false
+  enable_file: true
+  logs_directory: "./logs"
+  max_file_size_mb: 50
+  backup_count: 10
+  json_format: true  # Structured logging for prod
+  enable_access_logs: true
